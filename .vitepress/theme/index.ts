@@ -5,12 +5,14 @@ import "virtual:uno.css"
 import "./style.css"
 import HomeHero from "@/components/HomeHero.vue";
 import BoardGameAgricolaFence from '@/components/BoardGameAgricolaFence.vue';
+import AgricolaFarm from '@/components/AgricolaFarm.vue';
 import PostList from '@/components/PostList.vue';
 export default {
   extends: DefaultTheme,
   Layout,
   enhanceApp({ app }) {
     app.component('BoardGameAgricolaFence', BoardGameAgricolaFence);
+    app.component('AgricolaFarm', AgricolaFarm);
     app.component('PostList', PostList);
     app.component('HomeHero', HomeHero);
   },
