@@ -13,6 +13,7 @@
     "glob": "^11.0.2",
     "gray-matter": "^4.0.3",
     "sass": "^1.89.2",
+    "subset-font": "^2.10.0",
     "unocss": "^66.3.2",
     "vitepress": "1.6.3",
     "vitepress-plugin-llms": "^1.6.0"

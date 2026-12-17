@@ -1,6 +1,7 @@
 import { glob } from "glob"
 import { readFile } from "node:fs/promises"
 import matter from 'gray-matter';
+import { categoryOf, formatDate } from './postMeta'
 export const generatePostList = async () => {
   const pathList = (await glob('docs/**/*.md', { nodir: true, ignore: ['docs/index.md', 'docs/privacy.md'], }))
   const result = []
@@ -12,10 +13,8 @@ export const generatePostList = async () => {
     result.push({
       title,
       sort: createtime,
-      createtime: createtime.toString().replace(
-        /(\d{4})(\d{2})(\d{2})(\d{2})(\d{2})/,
-        "$1年$2月$3日 $4:$5"
-      ),
+      date: formatDate(createtime),
+      category: categoryOf(path.replace(/^docs\//, '')),
       content: description || content.trim().substring(0, 50) + "...",
       path: path.replace(/docs\/([\d\D]+)\.md/, '/$1'),
     })

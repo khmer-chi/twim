@@ -18,7 +18,8 @@ watch(boardGameAgricolaFence, () => {
 });
 </script>
 <template>
-  <div class="bg-[#1099bb] p-1 max-w-300px">
+  <!-- 套件的顏色是固定的螢光綠，降低飽和度才不會刺眼 -->
+  <div class="max-w-360px saturate-45">
     <div ref="boardGameAgricolaFence" />
   </div>
   <div class="flex gap-4">

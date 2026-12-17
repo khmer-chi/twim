@@ -2,11 +2,13 @@ import { defineConfig } from 'vitepress'
 import llmstxt from 'vitepress-plugin-llms'
 import { generateSidebar } from '../utils/generateSidebar'
 import { generatePostList } from '../utils/generatePostList'
+import { buildFont } from '../utils/buildFont'
 import { fileURLToPath, URL } from 'node:url'
 
 import UnoCss from 'unocss/vite'
 const sidebar = await generateSidebar()
 const postList = await generatePostList()
+await buildFont()
 
 // https://vitepress.dev/reference/site-config
 export default defineConfig({
@@ -17,6 +19,7 @@ export default defineConfig({
   cleanUrls: true,
   themeConfig: {
     ...postList,
+    logo: { light: '/logo.webp', dark: '/logo-dark.webp', alt: '' },
     // https://vitepress.dev/reference/default-theme-config
     nav: [
       { text: '首頁', link: '/' },

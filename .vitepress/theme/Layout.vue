@@ -1,36 +1,29 @@
 <script setup lang="ts">
-import { useData } from "vitepress";
-import DefaultTheme from "vitepress/theme";
-const { Layout } = DefaultTheme;
-
-const { frontmatter } = useData();
+import { useData } from 'vitepress'
+import DefaultTheme from 'vitepress/theme'
+import { categoryLabel, categoryOf, formatDate } from '@/utils/postMeta'
+const { Layout } = DefaultTheme
+const { frontmatter, page } = useData()
 </script>
 
 <template>
   <Layout>
     <template #doc-before>
-      <div class="vp-doc">
-        <h1>
-          {{ frontmatter.title }}
-          <a
-            class="header-anchor"
-            href="#frontmatter-title"
-            :aria-label="`Permalink to ${frontmatter.title}`"
-          />
-        </h1>
-      </div>
+      <header class="post-header">
+        <!-- 「關於我」這類固定頁面不顯示日期與分類 -->
+        <p v-if="frontmatter.createtime && !frontmatter.page">
+          <span class="post-tag" :data-category="categoryOf(page.relativePath)">{{ categoryLabel[categoryOf(page.relativePath)] }}</span>
+          <time>{{ formatDate(frontmatter.createtime) }}</time>
+        </p>
+        <h1>{{ frontmatter.title }}</h1>
+      </header>
     </template>
 
     <!-- 有側邊欄的頁面，預設主題不會顯示頁尾，這裡補上固定頁面的連結 -->
     <template #doc-after>
-      <p class="mt-8 text-center text-sm">
+      <p class="post-footer">
         <a href="/article/about-me">關於我</a> · <a href="/privacy">隱私權政策</a>
       </p>
     </template>
-
-    <!-- <template #not-found> -->
-    <!-- <meta name="robots" content="noindex" />
-      <div>Sorry, the page you are looking for does not exist.</div> -->
-    <!-- </template> -->
   </Layout>
 </template>
