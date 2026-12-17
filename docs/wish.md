@@ -7,7 +7,7 @@ next: false
 
 想要的功能、想看的文章，或是「怎麼沒有人做這個」的小工具，都可以告訴我。不用登入，也不用留名字。
 
-<a class="wish-button" href="https://docs.google.com/forms/d/1OMbjlHuiTS1VTLR0l8uO0DTNBpo76yCw4BpFk2Vw9LM/viewform" target="_blank" rel="noopener">我要許願</a>
+<a class="wish-button" href="https://docs.google.com/forms/d/e/1FAIpQLSeqlNnw8aPWoc5SLAiMasIbqvfgQpheOB4a50rdTImx13z3EQ/viewform" target="_blank" rel="noopener">我要許願</a>
 
 ## 許願之後
 
