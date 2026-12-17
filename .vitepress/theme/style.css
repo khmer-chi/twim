@@ -182,3 +182,21 @@
 .VPFooter a {
   color: var(--vp-c-brand-1);
 }
+
+/* 許願池 */
+.vp-doc a.wish-button {
+  display: inline-block;
+  padding: 10px 28px;
+  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--twim-tag-text);
+  background: var(--vp-c-brand-1);
+}
+.vp-doc a.wish-button:hover {
+  color: var(--twim-tag-text);
+  background: var(--vp-c-brand-2);
+}
+.vp-doc a.wish-button::after {
+  display: none;
+}

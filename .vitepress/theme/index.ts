@@ -3,6 +3,7 @@ import type { Theme } from 'vitepress';
 import DefaultTheme from 'vitepress/theme';
 import "virtual:uno.css"
 import "./style.css"
+import WishList from "@/components/WishList.vue";
 import HomeHero from "@/components/HomeHero.vue";
 import BoardGameAgricolaFence from '@/components/BoardGameAgricolaFence.vue';
 import PostList from '@/components/PostList.vue';
@@ -13,5 +14,6 @@ export default {
     app.component('BoardGameAgricolaFence', BoardGameAgricolaFence);
     app.component('PostList', PostList);
     app.component('HomeHero', HomeHero);
+    app.component('WishList', WishList);
   },
 } satisfies Theme;

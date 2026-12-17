@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises"
 import matter from 'gray-matter';
 import { categoryOf, formatDate } from './postMeta'
 export const generatePostList = async () => {
-  const pathList = (await glob('docs/**/*.md', { nodir: true, ignore: ['docs/index.md', 'docs/privacy.md'], }))
+  const pathList = (await glob('docs/**/*.md', { nodir: true, ignore: ['docs/index.md', 'docs/privacy.md', 'docs/wish.md'], }))
   const result = []
   for (let i = 0; i < pathList.length; i++) {
     const path = pathList[i]

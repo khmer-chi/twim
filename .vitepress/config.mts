@@ -23,6 +23,7 @@ export default defineConfig({
     // https://vitepress.dev/reference/default-theme-config
     nav: [
       { text: '首頁', link: '/' },
+      { text: '許願池', link: '/wish' },
       { text: '關於我', link: '/article/about-me' },
     ],
     sidebar,
@@ -31,7 +32,7 @@ export default defineConfig({
       { icon: 'github', link: 'https://github.com/khmer-chi' }
     ],
     footer: {
-      message: '<a href="/article/about-me">關於我</a> · <a href="/privacy">隱私權政策</a>',
+      message: '<a href="/article/about-me">關於我</a> · <a href="/wish">許願池</a> · <a href="/privacy">隱私權政策</a>',
       copyright: 'Copyright © 2025-present Chi'
     },
 

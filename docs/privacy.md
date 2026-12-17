@@ -10,7 +10,9 @@ lastUpdated: false
 
 ## 我們收集什麼
 
-本站沒有會員、留言或表單，不會主動要求你提供個人資料。
+本站沒有會員或留言功能，不會要求你提供個人資料。
+
+[許願池](/wish)使用 Google 表單。你填的內容會存在我的 Google 帳號，email 是選填，只用來回覆你，不會公開。公開到許願池頁面的願望不會附上你的個人資料。Google 如何處理資料，請看 [Google 隱私權政策](https://policies.google.com/privacy)。
 
 你寫信到 chi@taiwan.im 時，我會看到你的 email 和信件內容，只用來回覆你。
 
