@@ -3,10 +3,11 @@ import matter from 'gray-matter';
 import { readFile } from "node:fs/promises"
 const textMap = new Map([
   ['article', '文章列表'],
+  ['bug', '踩坑紀錄'],
 ])
 type Item = { text: string, link: string, }
 export const generateSidebar = async () => {
-  const list = await glob('docs/**/*.md', { nodir: true, ignore: 'docs/index.md', })
+  const list = await glob('docs/**/*.md', { nodir: true, ignore: ['docs/index.md', 'docs/privacy.md'], })
   const map = new Map<string, Item[]>()
   const orderMap = new Map<string, number>()
   for (const path of list) {

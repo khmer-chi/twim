@@ -19,8 +19,8 @@ export default defineConfig({
     ...postList,
     // https://vitepress.dev/reference/default-theme-config
     nav: [
-      { text: 'Home', link: '/' },
-      // { text: 'Examples', link: '/markdown-examples' }
+      { text: '首頁', link: '/' },
+      { text: '關於我', link: '/article/about-me' },
     ],
     sidebar,
 
@@ -28,13 +28,16 @@ export default defineConfig({
       { icon: 'github', link: 'https://github.com/khmer-chi' }
     ],
     footer: {
-      // message: 'Released under the MIT License.',
+      message: '<a href="/article/about-me">關於我</a> · <a href="/privacy">隱私權政策</a>',
       copyright: 'Copyright © 2025-present Chi'
     },
 
-    // search: {
-    //   provider: 'local'
-    // }
+    outline: { label: '本頁目錄' },
+    docFooter: { prev: '上一篇', next: '下一篇' },
+    lastUpdated: { text: '最後更新' },
+    darkModeSwitchLabel: '深色模式',
+    sidebarMenuLabel: '文章列表',
+    returnToTopLabel: '回到頂端',
   },
   head: [
     ['link', { rel: 'icon', href: '/favicon.ico', sizes: '48x48' }],

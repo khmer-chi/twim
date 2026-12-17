@@ -21,7 +21,7 @@ watch(boardGameAgricolaFence, () => {
   <div class="bg-[#1099bb] p-1 max-w-300px">
     <div ref="boardGameAgricolaFence" />
   </div>
-  <div class="flex">
+  <div class="flex gap-4">
     <div>柵欄數量:{{ fenceSet.size }}</div>
     <div>圈地數量:{{ closureSetArray.length }}</div>
   </div>

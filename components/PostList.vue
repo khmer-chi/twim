@@ -22,6 +22,12 @@ const { theme } = useData();
   @apply rounded border-1 border-style-solid;
   @apply p-3;
   @apply flex flex-col justify-center;
+  color: var(--vp-c-text-1);
+  border-color: var(--vp-c-divider);
+  text-decoration: none;
+  &:hover {
+    border-color: var(--vp-c-brand-1);
+  }
   > div {
     @apply my-2;
   }
