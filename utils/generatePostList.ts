@@ -15,7 +15,7 @@ export const generatePostList = async () => {
         "$1年$2月$3日$4點$5分"
       ),
       content: (description || content.trim()).substring(0, 50) + "...",
-      path: path.replace(/docs\/([\d\D]+)\.md/, '$1.html'),
+      path: path.replace(/docs\/([\d\D]+)\.md/, '/$1'),
     })
   }
 

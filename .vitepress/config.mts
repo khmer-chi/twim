@@ -12,7 +12,9 @@ const postList = await generatePostList()
 export default defineConfig({
   lang: 'zh-TW',
   title: "台灣即時通",
-  description: "TWIM",
+  description: "台灣即時通（TWIM）是 Chi 的技術網誌，記錄遊戲開發、前端工程、Mac 開發環境與自製工具的實作過程和踩坑經驗。",
+  // 網址不帶 .html，與 Cloudflare Pages 的正式網址一致，網站地圖才不會多轉址一次
+  cleanUrls: true,
   themeConfig: {
     ...postList,
     // https://vitepress.dev/reference/default-theme-config
@@ -58,9 +60,19 @@ export default defineConfig({
       },
     },
   },
-  // async transformHead(context) {
-  //   console.log(context)
-  // },
+  transformPageData(pageData) {
+    if (pageData.isNotFound) return
+    const path = pageData.relativePath.replace(/(^|\/)index\.md$/, '$1').replace(/\.md$/, '')
+    const url = `https://taiwan.im/${path}`
+    pageData.frontmatter.head ??= []
+    pageData.frontmatter.head.push(
+      ['link', { rel: 'canonical', href: url }],
+      ['meta', { property: 'og:url', content: url }],
+      ['meta', { property: 'og:title', content: pageData.title || '台灣即時通' }],
+      ['meta', { property: 'og:description', content: pageData.description }],
+      ['meta', { property: 'og:site_name', content: '台灣即時通' }],
+    )
+  },
   srcDir: './docs',
   markdown: {
     image: {
