@@ -28,4 +28,4 @@ IM 是即時通訊（Instant Messaging）的縮寫。當時查網域，發現 `t
 
 ## 網站怎麼做的
 
-用 [VitePress](https://vitepress.dev/) 產生靜態網頁，放在 Cloudflare Pages，推到 GitHub 就會自動更新。原始碼在 [khmer-chi/twim](https://github.com/khmer-chi/twim)。
+用 [VitePress](https://vitepress.dev/) 產生靜態網頁，放在 Cloudflare Pages，從我的電腦建置後上傳。原始碼在 [khmer-chi/twim](https://github.com/khmer-chi/twim)。

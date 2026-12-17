@@ -3,7 +3,8 @@
   "scripts": {
     "dev": "vitepress dev --port 7777",
     "build": "vitepress build",
-    "preview": "vitepress preview --port 7778"
+    "preview": "vitepress preview --port 7778",
+    "deploy": "node scripts/deploy.mjs"
   },
   "devDependencies": {
     "@types/node": "^22.15.29",

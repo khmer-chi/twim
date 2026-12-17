@@ -7,12 +7,16 @@
  *   node scripts/publish-next.mjs --dry-run   不管日期，走完建置與推送檢查，但不發布
  *   node scripts/publish-next.mjs --check-all 逐篇試建置所有草稿，不發布
  *
+ * 發布＝建置確認、push 到 GitHub、再從本機部署（deploy.mjs）。
+ * 不用發文的日子，如果 GitHub 上有還沒上線的內容，也會補部署。
+ *
  * 會把工作目錄重設成 origin/main，所以只能在排程專用的 clone 執行（資料夾裡要有 .publish-clone）。
  */
 import { execFileSync } from 'node:child_process'
 import { existsSync, readdirSync, readFileSync, writeFileSync, unlinkSync, mkdirSync, rmdirSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { deploy, liveVersion } from './deploy.mjs'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const WEEKDAYS = [2, 5] // 週二、週五
@@ -80,13 +84,13 @@ function build({ group, slug }) {
   if (!existsSync(join(ROOT, '.vitepress/dist', group, `${slug}.html`))) throw new Error('建置成功，但找不到產生的頁面')
 }
 
-async function waitOnline(url) {
-  for (let i = 0; i < 40; i++) {
-    const res = await fetch(url, { redirect: 'follow' }).catch(() => null)
-    if (res?.ok) return true
-    await new Promise((r) => setTimeout(r, 15_000))
-  }
-  return false
+/** GitHub 上有還沒上線的內容就部署（例如上次部署失敗，或從別台裝置 push） */
+async function catchUp() {
+  if ((await liveVersion()) === git('rev-parse', 'HEAD')) return
+  log('線上不是最新版，補部署')
+  run('npm', 'ci', '--no-audit', '--no-fund')
+  await deploy(log)
+  notify('已補部署最新內容')
 }
 
 async function main() {
@@ -95,11 +99,15 @@ async function main() {
   reset()
 
   const test = args.has('--dry-run') || args.has('--check-all')
-  if (!test && !args.has('--now') && !isDue(now)) return log('還沒到發文時間，或這次已經發過')
+  if (!test && !args.has('--now') && !isDue(now)) {
+    log('還沒到發文時間，或這次已經發過')
+    return catchUp()
+  }
 
   const list = drafts()
   if (!list.length) {
     log('沒有草稿了')
+    await catchUp()
     notify('草稿已經發完，該寫新文章了')
     return
   }
@@ -134,7 +142,9 @@ async function main() {
 
   const url = `${SITE}/${post.group}/${post.slug}`
   log(`已推送：${post.title}`)
-  if (!(await waitOnline(url))) throw new Error(`已推送，但 10 分鐘後還看不到 ${url}，請查 Cloudflare Pages`)
+  await deploy(log)
+  const res = await fetch(url)
+  if (!res.ok) throw new Error(`部署完成，但 ${url} 回應 ${res.status}`)
   const left = list.length - 1
   log(`已上線：${url}（剩 ${left} 篇草稿）`)
   notify(`已發布：${post.title}（剩 ${left} 篇）`)
