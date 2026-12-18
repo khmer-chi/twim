@@ -32,7 +32,7 @@ export default defineConfig({
       { icon: 'github', link: 'https://github.com/khmer-chi' }
     ],
     footer: {
-      message: '<a href="/article/about-me">關於我</a> · <a href="/wish">許願池</a> · <a href="/privacy">隱私權政策</a>',
+      message: '<a href="/article/about-me">關於我</a> · <a href="/wish">許願池</a> · <a href="/sponsor">贊助</a> · <a href="/privacy">隱私權政策</a> · <a href="/terms">服務條款</a>',
       copyright: 'Copyright © 2025-present Chi'
     },
 

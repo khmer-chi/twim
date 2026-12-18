@@ -4,6 +4,7 @@ import DefaultTheme from 'vitepress/theme';
 import "virtual:uno.css"
 import "./style.css"
 import WishList from "@/components/WishList.vue";
+import SponsorButton from "@/components/SponsorButton.vue";
 import HomeHero from "@/components/HomeHero.vue";
 import BoardGameAgricolaFence from '@/components/BoardGameAgricolaFence.vue';
 import AgricolaFarm from '@/components/AgricolaFarm.vue';
@@ -17,5 +18,6 @@ export default {
     app.component('PostList', PostList);
     app.component('HomeHero', HomeHero);
     app.component('WishList', WishList);
+    app.component('SponsorButton', SponsorButton);
   },
 } satisfies Theme;

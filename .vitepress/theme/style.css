@@ -176,6 +176,17 @@
   text-align: center;
   color: var(--vp-c-text-2);
 }
+.post-sponsor {
+  margin-top: 40px;
+  font-size: 14px;
+  text-align: center;
+  color: var(--vp-c-text-3);
+}
+.post-sponsor a {
+  color: var(--vp-c-text-2);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 .post-footer a {
   color: var(--vp-c-brand-1);
 }
