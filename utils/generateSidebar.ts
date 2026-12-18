@@ -7,7 +7,7 @@ const textMap = new Map([
 ])
 type Item = { text: string, link: string, }
 export const generateSidebar = async () => {
-  const list = await glob('docs/**/*.md', { nodir: true, ignore: ['docs/index.md', 'docs/privacy.md', 'docs/wish.md'], })
+  const list = await glob('docs/**/*.md', { nodir: true, ignore: ['docs/index.md', 'docs/privacy.md', 'docs/wish.md', 'docs/terms.md'], })
   const map = new Map<string, Item[]>()
   const orderMap = new Map<string, number>()
   for (const path of list) {

@@ -4,15 +4,21 @@ description: taiwan.im 如何處理訪客資料、Cookie 與 Google 廣告。
 lastUpdated: false
 ---
 
-最後更新：2026 年 12 月 17 日
+最後更新：2026 年 12 月 18 日
 
 這份政策適用於 `taiwan.im`（台灣即時通）。其他子網域的工具如果有自己的隱私權政策，以該網站的為準。
 
 ## 我們收集什麼
 
-本站沒有會員或留言功能，不會要求你提供個人資料。
+本站沒有會員或留言功能，閱讀文章不需要提供個人資料。
 
 [許願池](/wish)使用 Google 表單。你填的內容會存在我的 Google 帳號，email 是選填，只用來回覆你，不會公開。公開到許願池頁面的願望不會附上你的個人資料。Google 如何處理資料，請看 [Google 隱私權政策](https://policies.google.com/privacy)。
+
+## 贊助
+
+本站使用 Google 的 Reader Revenue Manager 接受贊助。頁面會載入 Google 的程式來顯示贊助按鈕；你按下贊助後，付款在 Google 的視窗完成，由 Google 依 [Google 隱私權政策](https://policies.google.com/privacy) 處理你的帳號與付款資料。我拿不到你的卡號；Google 可能提供我贊助的金額、時間等紀錄，只用來對帳與處理退款問題。
+
+## 寄信給我
 
 你寫信到 chi@taiwan.im 時，我會看到你的 email 和信件內容，只用來回覆你。
 
